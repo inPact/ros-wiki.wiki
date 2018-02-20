@@ -4,4 +4,4 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 
 | code | description | notes |
 | ---- | ----------- | ----- |
-| 209010 | Could not acquire resource lock on resource Item |
+| 209010 | Could not acquire resource lock on resource Item | |
