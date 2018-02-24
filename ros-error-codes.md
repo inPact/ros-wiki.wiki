@@ -2,11 +2,11 @@ These are the error codes returned from ros with descriptions.
 
 ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 
-| code | name | description | notes |
-| ---- | ---- | ----------- | ----- |
+| code | name | description |
+| ---- | ---- | ----------- |
 | 400001 | MissingMandatoryParam | PARAM1 is required | 
 | 400002 | InvalidParamMaxValueExceeded | PARAM1 should not exceed PARAM2 characters | 
-| 400003 | SchemaValidationError |  | 
+| 400003 | SchemaValidationError |  |
 | 400004 | OrderInconsistency | order inconsistency | 
 | 400005 | BulkAmountDiscountsProhibited | Bulk amount discounts are not supported | 
 | 400006 | UndoTargetNotFound | undo target PARAM1 was not found in the order | 
@@ -31,7 +31,7 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 | 409007 | PaymentAlreadyProcessed | payment already processed | 
 | 409008 | PaymentProviderInUse | Payment provider PARAM1 in use. Attached to: PARAM2 | 
 | 409009 | EmailNotFound |  | 
-| 409010 | CouldNotAcquireResourceLock | PARAM1 | when trying to update same resource simultaneously
+| 409010 | CouldNotAcquireResourceLock | PARAM1 | 
 | 409011 | OrderHasUnassignedOrderedOffer | order has unassigned ordered offer | 
 | 409012 | OverTenderNotAllowed | over tender not allowed | 
 | 409013 | OrderNotBalanced |  | 
