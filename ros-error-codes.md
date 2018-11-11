@@ -2,18 +2,19 @@ These are the error codes returned from ros with descriptions.
 
 ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 
+
 | code | name | description |
 | ---- | ---- | ----------- |
 | 400001 | MissingMandatoryParam | PARAM1 is required |
 | 400002 | InvalidParamMaxValueExceeded | PARAM1 should not exceed PARAM2 characters |
-| 400003 | SchemaValidationError |  |
+| 400003 | SchemaValidationError | Validation of data to be saved failed. This is a general invalid-input error. See logs for details |
 | 400004 | OrderInconsistency | order inconsistency |
 | 400005 | BulkAmountDiscountsProhibited | Bulk amount discounts are not supported |
 | 400006 | UndoTargetNotFound | undo target PARAM1 was not found in the order |
 | 400009 | InvalidParameters | Invalid requests parameter: PARAM1 |
 | 400010 | InvalidPaymentCancellation | Payment with ID PARAM1 is not a valid PARAM2 payment or does not contain a valid order ID to cancel |
 | 400011 | NoValidDateRangePassedToReportQuery | No valid date range was provided for the "PARAM1" report query. |
-| 400013 | InvalidOperation | PARAM1 |
+| 400013 | InvalidOperation | General invalid action. Usually unsupported payments operations, or loyalty actions. See logs for details |
 | 400014 | NewCustomerMustHavePhoneNumber | New Customer must include phone number |
 | 400015 | InvalidPhoneNumber | Invalid phone number parameter. Country code is missing from site or parameter, or the parameter is ill-formatted. |
 | 400016 | InvalidReportingItem | Reporting item "undefined" not found. |
@@ -21,26 +22,26 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 | 400018 | ReportedItemAlreadyReportsToAnotherItem | Reporting item is not valid: item undefined: referenced item undefined already reports to item undefined |
 | 400019 | CannotReportToSameItem | Reporting item is not valid: item undefined Cannot report as itself. |
 | 400020 | InvalidEntityType | Entity type "PARAM1" for entity "PARAM2" do not exist |
-| 404001 | ObjectNotFound | PARAM1 |
+| 404001 | ObjectNotFound | Requested object id not found in database. See logs for details |
 | 404002 | ResourceNotFound | Resource [PARAM1:PARAM2] not found |
-| 405000 | Error |  |
+| 405000 | MethodNotAllowed |  |
 | 409001 | OrderLockedByAnotherUser |  |
-| 409002 | BadTableActivity | PARAM1 |
+| 409002 | BadTableActivity | Table/s already has an order on it |
 | 409003 | NoCancellationOnOrderedItem |  |
-| 409004 | InvalidToken | PARAM1 |
+| 409004 | InvalidToken | Reset/set password token expired or invalid |
 | 409005 | WrongPassword |  |
 | 409006 | UserEmailAlreadyExist |  |
 | 409007 | PaymentAlreadyProcessed | payment already processed |
 | 409008 | PaymentProviderInUse | Payment provider PARAM1 in use. Attached to: PARAM2 |
 | 409009 | EmailNotFound |  |
-| 409010 | CouldNotAcquireResourceLock | PARAM1 |
+| 409010 | CouldNotAcquireResourceLock | Two or more calls try to change the same object at the same time |
 | 409011 | OrderHasUnassignedOrderedOffer | order has unassigned ordered offer |
 | 409012 | OverTenderNotAllowed | over tender not allowed |
 | 409013 | OrderNotBalanced | Order not balanced |
 | 409014 | PaymentNotCashed | payment has not been cashed |
 | 409015 | CannotAdvanceBusinessDay |  |
 | 409016 | SoapTimedOut | Soap Timeout for "PARAM1" |
-| 409017 | BadOrderOperation |  |
+| 409017 | BadOrderOperation | Cannot delete order due to fired items or payment |
 | 409018 | TargetPromotionExists |  |
 | 409019 | OrderCannotBeTaken | order cannot be taken |
 | 409020 | CreditPaymentPendingConfirmation | credit payment pending confirmation |
@@ -48,13 +49,12 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 | 409022 | DinerAlreadyHasMember |  |
 | 409023 | PaymentFailed | [PARAM2::PARAM3]PARAM1 |
 | 409024 | RefundFailed | PARAM1 |
-| 409025 | OrderIsDirty |  |
+| 409025 | OrderIsDirty | Return, Refund, Discount, OTH etc... was executed on order, with not order-update following it |
 | 409026 | PaymentDepositFailed | PARAM1 |
-| 409027 | OrderPrintoutPending |  |
 | 409028 | OrderPaymentDocumentsNotIssued | PARAM1 Order Payment Documents Not Issued |
 | 409029 | EntityNotFound | Entity (PARAM2) with ID PARAM1 was not found |
-| 409030 | PasswordIsTooShort |  |
-| 409031 | PaymentQuotaExceeded | [PARAM2::PARAM3]PARAM1 |
+| 409030 | PasswordIsTooShort | Password length is less the 6 characters long |
+| 409031 | PaymentQuotaExceeded | Cibus payment quota exceeded |
 | 409032 | OrderIsNotTaken |  |
 | 409033 | OrderLockVersionError |  |
 | 409034 | UserAlreadyInOrganization |  |
@@ -77,7 +77,7 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 | 409051 | OrderIsNotFullyPaid | Order is not fully paid. |
 | 409052 | NotAllCoursesFired | Some courses was not sent to the kitchen |
 | 409053 | NoBusinessDay | Org PARAM1 has not been initialized with a business day! |
-| 409054 | TaxNotDefined | Organization ORG_ID has no tax defined for date 2018-11-11T08:20:22.943Z |
+| 409054 | TaxNotDefined | Organization ORG_ID has no tax defined for date 2018-11-11T08:54:22.004Z |
 | 409055 | CannotDeleteMenuEntity |  |
 | 409056 | HasUnresolvedPendingApprovals |  |
 | 409057 | UserNotMemberOfOrganization | User [PARAM1] is not a member of organization [PARAM2] |
@@ -159,8 +159,8 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 | 409133 | BusinessProcessInProgress | Business Process [PARAM1] is in progress |
 | 409134 | BusinessProcessWasNotOpened | Business Process [PARAM1] was not opened yet. Must close the initiating order. |
 | 409135 | BusinessDayHasUnsettledOrders | Cannot execute end of day: Business day has unsettled orders. Settle the orders and try again. |
-| 409136 | CannotCloseCurrentBusinessDay | Cannot close business day 2018-11-11T08:20:22.943Z because it is the current active day(Current time: 2018-11-11T08:20:22.974Z). Advance it instead. |
-| 409137 | CannotMoveOrderToClosedDay | Order cannot be moved to business date 2018-11-11T08:20:22.943Z because it is closed. |
+| 409136 | CannotCloseCurrentBusinessDay | Cannot close business day 2018-11-11T08:54:22.004Z because it is the current active day(Current time: 2018-11-11T08:54:22.031Z). Advance it instead. |
+| 409137 | CannotMoveOrderToClosedDay | Order cannot be moved to business date 2018-11-11T08:54:22.004Z because it is closed. |
 | 409138 | ProviderSoapError | Unexpected Soap Error [PARAM3] from service provider: "PARAM1" |
 | 409139 | ImportedOrderCannotBeClosed | Order [PARAM1] was imported, but could not be closed |
 | 409140 | EmployeeAssignmentLinkedToUser | Employee assignment is linked to users |
@@ -191,6 +191,5 @@ ROS error code is 6 digits long, the first 3 is an HTTP-Status.
 | 500002 | ConfigurationMissing | PARAM1 configuration is  missing in config file |
 | 500100 | KeeprzGenericError |  |
 | 500300 | DatabaseError | DbError: PARAM1 |
-
 
 
